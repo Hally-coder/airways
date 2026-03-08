@@ -82,12 +82,20 @@ def page_engine_health():
             heatmap_data.values,
             x=[f"Cycle {c}" for c in heatmap_data.columns],
             y=sensor_cols,
-            color_continuous_scale="RdYlGn_r",
+            color_continuous_scale="Turbo",
             aspect="auto",
-            title=f"Engine {selected_engine} — Sensor Readings Over Time",
+            title=f"<b>Engine {selected_engine}</b> — Sensor Readings Over Time",
         )
-        fig.update_layout(height=400, xaxis=dict(tickmode="array",
-                          tickvals=list(range(0, len(heatmap_data.columns), 5))))
+        fig.update_layout(
+            height=400,
+            xaxis=dict(tickmode="array", tickvals=list(range(0, len(heatmap_data.columns), 5)), showgrid=False),
+            yaxis=dict(showgrid=False),
+            plot_bgcolor="rgba(0,0,0,0)",
+            paper_bgcolor="rgba(0,0,0,0)",
+            font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+            title_font=dict(size=20, color="#ffffff"),
+            margin=dict(l=20, r=20, t=50, b=20)
+        )
         st.plotly_chart(fig, use_container_width=True)
 
     # Anomaly timeline for selected engine
@@ -105,11 +113,18 @@ def page_engine_health():
                                   eng_data["anomaly_label"])],
         hovertemplate="%{text}<extra></extra>",
     ))
-    fig.add_hline(y=0, line_dash="dash", line_color="#6b7280")
+    fig.add_hline(y=0, line_dash="dash", line_color="#94a3b8", opacity=0.8)
     fig.update_layout(
-        title=f"Engine {selected_engine} — Anomaly Score Over Time",
+        title=f"<b>Engine {selected_engine}</b> — Anomaly Score Over Time",
         xaxis_title="Cycle", yaxis_title="Anomaly Score",
         height=350,
+        plot_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+        title_font=dict(size=20, color="#ffffff"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        margin=dict(l=20, r=20, t=50, b=20)
     )
     st.plotly_chart(fig, use_container_width=True)
 
@@ -171,8 +186,15 @@ def page_rul_predictions():
         name="Perfect",
     ))
     fig.update_layout(
+        title="<b>Predicted vs Actual RUL</b>",
         xaxis_title="Actual RUL", yaxis_title="Predicted RUL",
-        height=500, legend=dict(x=0.02, y=0.98),
+        height=500, legend=dict(x=0.02, y=0.98, bgcolor="rgba(0,0,0,0)"),
+        plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+        title_font=dict(size=20, color="#ffffff"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        margin=dict(l=20, r=20, t=50, b=20)
     )
     st.plotly_chart(fig, use_container_width=True)
 
@@ -198,9 +220,16 @@ def page_rul_predictions():
         fig.add_hline(y=25, line_dash="dash", line_color="#ef4444",
                       annotation_text="Critical threshold")
         fig.update_layout(
-            title=f"Engine {engine_id} — RUL Trajectory",
+            title=f"<b>Engine {engine_id}</b> — RUL Trajectory",
             xaxis_title="Cycle", yaxis_title="Remaining Useful Life",
             height=400,
+            plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+            font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+            title_font=dict(size=20, color="#ffffff"),
+            xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+            yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+            margin=dict(l=20, r=20, t=50, b=20),
+            legend=dict(bgcolor="rgba(0,0,0,0)")
         )
         st.plotly_chart(fig, use_container_width=True)
 
@@ -255,7 +284,14 @@ def page_model_comparison():
             showlegend=False,
         ), row=1, col=i)
 
-    fig.update_layout(height=350, title_text="Metric Comparison")
+    fig.update_layout(
+        height=350, title_text="<b>Metric Comparison</b>",
+        plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+        title_font=dict(size=20, color="#ffffff"),
+        margin=dict(l=20, r=20, t=50, b=20)
+    )
+    fig.update_yaxes(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False)
     st.plotly_chart(fig, use_container_width=True)
 
     # Show saved comparison plots
@@ -308,10 +344,15 @@ def page_shap_explorer():
         textposition="outside",
     ))
     fig.update_layout(
-        title="Sensor Importance for RUL Prediction (SHAP)",
+        title="<b>Sensor Importance for RUL Prediction</b> (SHAP)",
         xaxis_title="Mean |SHAP value|",
-        height=max(350, top_n * 35),
-        margin=dict(l=200),
+        height=max(400, top_n * 40),
+        margin=dict(l=200, r=20, t=50, b=20),
+        plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+        title_font=dict(size=20, color="#ffffff"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        yaxis=dict(showgrid=False, zeroline=False)
     )
     st.plotly_chart(fig, use_container_width=True)
 

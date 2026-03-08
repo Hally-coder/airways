@@ -98,12 +98,19 @@ def page_terminal_overview():
         heatmap_data.T.values,
         x=[f"{h:02d}:00" for h in heatmap_data.index],
         y=list(heatmap_data.columns) if hasattr(heatmap_data, "columns") else config.TERMINAL_NAMES,
-        color_continuous_scale="YlOrRd",
+        color_continuous_scale="Turbo",
         aspect="auto",
-        title="Average Security Wait Time by Hour & Terminal",
+        title="<b>Average Security Wait Time</b> by Hour & Terminal",
         labels={"color": "Wait (min)"},
     )
-    fig.update_layout(height=300)
+    fig.update_layout(
+        height=320,
+        plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+        title_font=dict(size=20, color="#ffffff"),
+        margin=dict(l=20, r=20, t=50, b=20),
+        xaxis=dict(showgrid=False), yaxis=dict(showgrid=False)
+    )
     st.plotly_chart(fig, use_container_width=True)
 
     # Passenger volume timeline
@@ -117,9 +124,15 @@ def page_terminal_overview():
                        for h in hourly_counts.index],
     ))
     fig.update_layout(
-        title="Hourly Passenger Arrivals (red = peak hours)",
+        title="<b>Hourly Passenger Arrivals</b> (red = peak hours)",
         xaxis_title="Hour", yaxis_title="Passengers",
         height=350,
+        plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+        title_font=dict(size=20, color="#ffffff"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        margin=dict(l=20, r=20, t=50, b=20)
     )
     st.plotly_chart(fig, use_container_width=True)
 
@@ -149,9 +162,14 @@ def page_queue_analytics():
         x=baseline["security_wait"], nbinsx=50,
         marker_color="#ef4444", opacity=0.7, name="Security",
     ), row=1, col=2)
-    fig.update_layout(height=350, showlegend=False)
-    fig.update_xaxes(title_text="Wait Time (min)")
-    fig.update_yaxes(title_text="Count")
+    fig.update_layout(
+        height=350, showlegend=False,
+        plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+        margin=dict(l=20, r=20, t=50, b=20)
+    )
+    fig.update_xaxes(title_text="Wait Time (min)", showgrid=True, gridcolor="rgba(255,255,255,0.05)")
+    fig.update_yaxes(title_text="Count", showgrid=True, gridcolor="rgba(255,255,255,0.05)")
     st.plotly_chart(fig, use_container_width=True)
 
     # Hourly wait time trends
@@ -188,9 +206,16 @@ def page_queue_analytics():
                   annotation_text="Evening Peak", annotation_position="top left")
 
     fig.update_layout(
-        title="Wait Times Throughout the Day",
+        title="<b>Wait Times Throughout the Day</b>",
         xaxis_title="Hour", yaxis_title="Wait Time (min)",
         height=400,
+        plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+        title_font=dict(size=20, color="#ffffff"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        margin=dict(l=20, r=20, t=50, b=20),
+        legend=dict(bgcolor="rgba(0,0,0,0)")
     )
     st.plotly_chart(fig, use_container_width=True)
 
@@ -306,9 +331,16 @@ def page_optimization_insights():
         name="Optimized", marker_color="#10b981", opacity=0.8,
     ))
     fig.update_layout(
-        barmode="group", title="Security Wait by Hour",
+        barmode="group", title="<b>Security Wait by Hour</b>",
         xaxis_title="Hour", yaxis_title="Avg Wait (min)",
         height=400,
+        plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+        title_font=dict(size=20, color="#ffffff"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        margin=dict(l=20, r=20, t=50, b=20),
+        legend=dict(bgcolor="rgba(0,0,0,0)")
     )
     st.plotly_chart(fig, use_container_width=True)
 
@@ -325,9 +357,16 @@ def page_optimization_insights():
     ))
     fig.update_layout(
         barmode="overlay",
-        title="Peak Hour Security Wait Distribution",
+        title="<b>Peak Hour Security Wait Distribution</b>",
         xaxis_title="Wait Time (min)", yaxis_title="Count",
         height=350,
+        plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+        title_font=dict(size=20, color="#ffffff"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        margin=dict(l=20, r=20, t=50, b=20),
+        legend=dict(bgcolor="rgba(0,0,0,0)")
     )
     st.plotly_chart(fig, use_container_width=True)
 
@@ -424,5 +463,14 @@ def page_flight_status():
             title="Flight Average Security Wait vs Departure Hour",
             labels={"dep_hour": "Departure Hour", "avg_security_wait": "Avg Security Wait (min)"},
         )
-        fig.update_layout(height=400)
+        fig.update_layout(
+            height=400,
+            plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+            font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+            title_font=dict(size=20, color="#ffffff"),
+            xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+            yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+            margin=dict(l=20, r=20, t=50, b=20),
+            legend=dict(bgcolor="rgba(0,0,0,0)")
+        )
         st.plotly_chart(fig, use_container_width=True)

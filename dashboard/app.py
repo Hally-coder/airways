@@ -25,23 +25,29 @@ st.set_page_config(
 # ── Custom Styling ────────────────────────────────────────────
 st.markdown("""
 <style>
+    /* Import Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
     /* Global App Background & Text */
     .stApp {
-        background-color: #0d1117;
-        color: #c9d1d9;
-        font-family: 'Inter', 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+        color: #f8fafc;
+        font-family: 'Outfit', 'Inter', sans-serif;
+        background-attachment: fixed;
     }
 
-    /* Sidebar Glassmorphism */
+    /* Sidebar Premium Glassmorphism */
     [data-testid="stSidebar"] {
-        background: rgba(15, 23, 42, 0.7) !important;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        background: rgba(15, 23, 42, 0.4) !important;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
     }
     
     [data-testid="stSidebar"] * {
-        color: #e2e8f0 !important;
+        color: #f1f5f9 !important;
+        font-family: 'Outfit', sans-serif;
     }
     
     [data-testid="stSidebar"] hr {
@@ -50,72 +56,128 @@ st.markdown("""
 
     /* Modern Radio Buttons in Sidebar */
     [data-testid="stSidebar"] .stRadio label {
-        padding: 0.6rem 0.8rem;
-        border-radius: 8px;
-        transition: all 0.2s ease-in-out;
-        margin-bottom: 4px;
-        background: transparent;
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        margin-bottom: 8px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid transparent;
+        cursor: pointer;
     }
     [data-testid="stSidebar"] .stRadio label:hover {
-        background: rgba(59, 130, 246, 0.15); /* Soft blue glow */
-        transform: translateX(4px);
+        background: rgba(59, 130, 246, 0.15);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        transform: translateX(6px) scale(1.02);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
     }
 
     /* Metric cards styling */
     [data-testid="stMetricValue"] {
-        font-size: 2.2rem;
+        font-size: 2.5rem;
         font-weight: 800;
-        background: -webkit-linear-gradient(45deg, #3b82f6, #10b981);
+        background: linear-gradient(135deg, #60efff 0%, #00ff87 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        font-family: 'Outfit', sans-serif;
     }
     
     [data-testid="stMetricLabel"] {
-        font-size: 1rem;
-        color: #8b949e !important;
-        font-weight: 500;
+        font-size: 1.1rem;
+        color: #cbd5e1 !important;
+        font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 1px;
+        font-family: 'Outfit', sans-serif;
     }
     
     [data-testid="stMetricDelta"] {
-        font-weight: 600;
+        font-weight: 700;
+        font-size: 1rem;
     }
 
     /* Headers */
-    h1, h2, h3 {
+    h1 {
+        font-family: 'Outfit', sans-serif;
+        font-size: 3rem !important;
+        font-weight: 800;
+        background: linear-gradient(90deg, #ffffff, #94a3b8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+        letter-spacing: -1px;
+    }
+    h2, h3 {
         color: #ffffff !important;
+        font-family: 'Outfit', sans-serif;
         font-weight: 700;
         letter-spacing: -0.5px;
     }
     
     /* Dividers */
     hr {
-        border-color: rgba(255, 255, 255, 0.08) !important;
-        margin: 2rem 0;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+        margin: 2.5rem 0;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.1);
     }
 
     /* DataFrame custom styling via CSS (Streamlit's internal dataframe wrapper) */
     .dataframe {
-        border-radius: 8px;
+        border-radius: 12px;
         overflow: hidden;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255,255,255,0.05);
     }
 
     /* Expander styling */
     .streamlit-expanderHeader {
-        background-color: rgba(255, 255, 255, 0.03);
-        border-radius: 6px;
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: rgba(30, 41, 59, 0.6);
+        backdrop-filter: blur(10px);
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 1rem;
+        transition: all 0.3s ease;
+        font-family: 'Outfit', sans-serif;
+        font-weight: 600;
+    }
+    .streamlit-expanderHeader:hover {
+        background: rgba(59, 130, 246, 0.1);
+        border-color: rgba(59, 130, 246, 0.3);
     }
     
-    /* Plotly Chart Container Breathing Room */
+    /* Plotly Chart Container Breathing Room & Glassmorphism */
     .js-plotly-plot {
-        border-radius: 12px;
+        border-radius: 16px;
         overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        background: rgba(30, 41, 59, 0.4);
-        padding: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(12px);
+        padding: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .js-plotly-plot:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Buttons */
+    .stButton > button {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-family: 'Outfit', sans-serif;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+    }
+    .stButton > button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
     }
 </style>
 """, unsafe_allow_html=True)
