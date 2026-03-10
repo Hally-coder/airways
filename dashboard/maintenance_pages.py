@@ -92,15 +92,15 @@ def page_engine_health():
             yaxis=dict(showgrid=False),
             plot_bgcolor="rgba(0,0,0,0)",
             paper_bgcolor="rgba(0,0,0,0)",
-            font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
-            title_font=dict(size=20, color="#ffffff"),
+            font=dict(family="Manrope, sans-serif", color="#1f365c"),
+            title_font=dict(size=20, color="#102a43"),
             margin=dict(l=20, r=20, t=50, b=20)
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     # Anomaly timeline for selected engine
     st.subheader("🚨 Anomaly Timeline")
-    colors = ["#ef4444" if a == -1 else "#3b82f6" for a in eng_data["anomaly_label"]]
+    colors = ["#f38b00" if a == -1 else "#1d7ddc" for a in eng_data["anomaly_label"]]
 
     fig = go.Figure()
     fig.add_trace(go.Scatter(
@@ -113,20 +113,20 @@ def page_engine_health():
                                   eng_data["anomaly_label"])],
         hovertemplate="%{text}<extra></extra>",
     ))
-    fig.add_hline(y=0, line_dash="dash", line_color="#94a3b8", opacity=0.8)
+    fig.add_hline(y=0, line_dash="dash", line_color="#486581", opacity=0.8)
     fig.update_layout(
         title=f"<b>Engine {selected_engine}</b> — Anomaly Score Over Time",
         xaxis_title="Cycle", yaxis_title="Anomaly Score",
         height=350,
         plot_bgcolor="rgba(0,0,0,0)",
         paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
-        title_font=dict(size=20, color="#ffffff"),
-        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
-        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        font=dict(family="Manrope, sans-serif", color="#1f365c"),
+        title_font=dict(size=20, color="#102a43"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
         margin=dict(l=20, r=20, t=50, b=20)
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # Show saved plots if available
     for plot_name, plot_file in [
@@ -136,7 +136,7 @@ def page_engine_health():
         plot_path = os.path.join(config.MAINTENANCE_OUTPUT, plot_file)
         if os.path.exists(plot_path):
             with st.expander(f"📈 {plot_name}"):
-                st.image(plot_path, use_container_width=True)
+                st.image(plot_path, width="stretch")
 
 
 def page_rul_predictions():
@@ -169,20 +169,20 @@ def page_rul_predictions():
     if model_choice in ["XGBoost", "Both"]:
         fig.add_trace(go.Scatter(
             x=xgb_preds["RUL"], y=xgb_preds["predicted_RUL"],
-            mode="markers", marker=dict(color="#3b82f6", size=4, opacity=0.4),
+            mode="markers", marker=dict(color="#1d7ddc", size=4, opacity=0.4),
             name="XGBoost",
         ))
 
     if model_choice in ["LSTM", "Both"] and lstm_preds is not None:
         fig.add_trace(go.Scatter(
             x=lstm_preds["actual_RUL"], y=lstm_preds["predicted_RUL"],
-            mode="markers", marker=dict(color="#8b5cf6", size=4, opacity=0.4),
+            mode="markers", marker=dict(color="#f38b00", size=4, opacity=0.4),
             name="LSTM",
         ))
 
     fig.add_trace(go.Scatter(
         x=[0, config.RUL_CAP], y=[0, config.RUL_CAP],
-        mode="lines", line=dict(color="#ef4444", dash="dash"),
+        mode="lines", line=dict(color="#f38b00", dash="dash"),
         name="Perfect",
     ))
     fig.update_layout(
@@ -190,13 +190,13 @@ def page_rul_predictions():
         xaxis_title="Actual RUL", yaxis_title="Predicted RUL",
         height=500, legend=dict(x=0.02, y=0.98, bgcolor="rgba(0,0,0,0)"),
         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
-        title_font=dict(size=20, color="#ffffff"),
-        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
-        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        font=dict(family="Manrope, sans-serif", color="#1f365c"),
+        title_font=dict(size=20, color="#102a43"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
         margin=dict(l=20, r=20, t=50, b=20)
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # Per-engine RUL timeline
     if "unit_id" in xgb_preds.columns:
@@ -210,28 +210,28 @@ def page_rul_predictions():
         fig.add_trace(go.Scatter(
             x=eng["time_cycles"], y=eng["RUL"],
             mode="lines", name="Actual RUL",
-            line=dict(color="#10b981", width=2),
+            line=dict(color="#1d7ddc", width=2),
         ))
         fig.add_trace(go.Scatter(
             x=eng["time_cycles"], y=eng["predicted_RUL"],
             mode="lines", name="Predicted RUL",
-            line=dict(color="#3b82f6", width=2, dash="dot"),
+            line=dict(color="#f38b00", width=2, dash="dot"),
         ))
-        fig.add_hline(y=25, line_dash="dash", line_color="#ef4444",
+        fig.add_hline(y=25, line_dash="dash", line_color="#f38b00",
                       annotation_text="Critical threshold")
         fig.update_layout(
             title=f"<b>Engine {engine_id}</b> — RUL Trajectory",
             xaxis_title="Cycle", yaxis_title="Remaining Useful Life",
             height=400,
             plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-            font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
-            title_font=dict(size=20, color="#ffffff"),
-            xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
-            yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+            font=dict(family="Manrope, sans-serif", color="#1f365c"),
+            title_font=dict(size=20, color="#102a43"),
+            xaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
+            yaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
             margin=dict(l=20, r=20, t=50, b=20),
             legend=dict(bgcolor="rgba(0,0,0,0)")
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
 
 def page_model_comparison():
@@ -278,7 +278,7 @@ def page_model_comparison():
         fig.add_trace(go.Bar(
             x=["XGBoost", "LSTM"],
             y=[xgb_m.get(metric, 0), lstm_m.get(metric, 0)],
-            marker_color=["#3b82f6", "#8b5cf6"],
+            marker_color=["#1d7ddc", "#f38b00"],
             text=[f"{xgb_m.get(metric, 0):.3f}", f"{lstm_m.get(metric, 0):.3f}"],
             textposition="auto",
             showlegend=False,
@@ -287,12 +287,12 @@ def page_model_comparison():
     fig.update_layout(
         height=350, title_text="<b>Metric Comparison</b>",
         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
-        title_font=dict(size=20, color="#ffffff"),
+        font=dict(family="Manrope, sans-serif", color="#1f365c"),
+        title_font=dict(size=20, color="#102a43"),
         margin=dict(l=20, r=20, t=50, b=20)
     )
-    fig.update_yaxes(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False)
-    st.plotly_chart(fig, use_container_width=True)
+    fig.update_yaxes(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False)
+    st.plotly_chart(fig, width="stretch")
 
     # Show saved comparison plots
     for plot_name, plot_file in [
@@ -302,7 +302,7 @@ def page_model_comparison():
         plot_path = os.path.join(config.MAINTENANCE_OUTPUT, plot_file)
         if os.path.exists(plot_path):
             with st.expander(f"📈 {plot_name}"):
-                st.image(plot_path, use_container_width=True)
+                st.image(plot_path, width="stretch")
 
     # Analysis narrative
     st.subheader("💡 Key Insights")
@@ -349,12 +349,12 @@ def page_shap_explorer():
         height=max(400, top_n * 40),
         margin=dict(l=200, r=20, t=50, b=20),
         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
-        title_font=dict(size=20, color="#ffffff"),
-        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        font=dict(family="Manrope, sans-serif", color="#1f365c"),
+        title_font=dict(size=20, color="#102a43"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
         yaxis=dict(showgrid=False, zeroline=False)
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # SHAP plots gallery
     st.divider()
@@ -368,7 +368,7 @@ def page_shap_explorer():
         path = os.path.join(config.MAINTENANCE_OUTPUT, file)
         if os.path.exists(path):
             with col:
-                st.image(path, caption=name, use_container_width=True)
+                st.image(path, caption=name, width="stretch")
 
     # Force plots for individual predictions
     st.subheader("🔍 Individual Prediction Explanations")
@@ -376,7 +376,7 @@ def page_shap_explorer():
         path = os.path.join(config.MAINTENANCE_OUTPUT, f"shap_force_{i}.png")
         if os.path.exists(path):
             with st.expander(f"Engine Sample {i} — Force Plot"):
-                st.image(path, use_container_width=True)
+                st.image(path, width="stretch")
 
     # Narrative
     narrative_path = os.path.join(config.MAINTENANCE_OUTPUT, "shap_narrative.txt")
@@ -384,3 +384,6 @@ def page_shap_explorer():
         with st.expander("📝 Maintenance Engineer Briefing"):
             with open(narrative_path, encoding="utf-8") as f:
                 st.code(f.read(), language=None)
+
+
+

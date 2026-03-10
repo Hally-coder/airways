@@ -106,12 +106,12 @@ def page_terminal_overview():
     fig.update_layout(
         height=320,
         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
-        title_font=dict(size=20, color="#ffffff"),
+        font=dict(family="Manrope, sans-serif", color="#1f365c"),
+        title_font=dict(size=20, color="#102a43"),
         margin=dict(l=20, r=20, t=50, b=20),
         xaxis=dict(showgrid=False), yaxis=dict(showgrid=False)
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # Passenger volume timeline
     st.subheader("👥 Passenger Volume by Hour")
@@ -120,7 +120,7 @@ def page_terminal_overview():
     fig = go.Figure(go.Bar(
         x=[f"{h:02d}:00" for h in hourly_counts.index],
         y=hourly_counts.values,
-        marker_color=["#ef4444" if h in [7, 8, 17, 18] else "#3b82f6"
+        marker_color=["#f38b00" if h in [7, 8, 17, 18] else "#1d7ddc"
                        for h in hourly_counts.index],
     ))
     fig.update_layout(
@@ -128,13 +128,13 @@ def page_terminal_overview():
         xaxis_title="Hour", yaxis_title="Passengers",
         height=350,
         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
-        title_font=dict(size=20, color="#ffffff"),
-        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
-        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        font=dict(family="Manrope, sans-serif", color="#1f365c"),
+        title_font=dict(size=20, color="#102a43"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
         margin=dict(l=20, r=20, t=50, b=20)
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 def page_queue_analytics():
@@ -156,21 +156,21 @@ def page_queue_analytics():
 
     fig.add_trace(go.Histogram(
         x=baseline["checkin_wait"], nbinsx=50,
-        marker_color="#3b82f6", opacity=0.7, name="Check-in",
+        marker_color="#1d7ddc", opacity=0.7, name="Check-in",
     ), row=1, col=1)
     fig.add_trace(go.Histogram(
         x=baseline["security_wait"], nbinsx=50,
-        marker_color="#ef4444", opacity=0.7, name="Security",
+        marker_color="#f38b00", opacity=0.7, name="Security",
     ), row=1, col=2)
     fig.update_layout(
         height=350, showlegend=False,
         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
+        font=dict(family="Manrope, sans-serif", color="#1f365c"),
         margin=dict(l=20, r=20, t=50, b=20)
     )
-    fig.update_xaxes(title_text="Wait Time (min)", showgrid=True, gridcolor="rgba(255,255,255,0.05)")
-    fig.update_yaxes(title_text="Count", showgrid=True, gridcolor="rgba(255,255,255,0.05)")
-    st.plotly_chart(fig, use_container_width=True)
+    fig.update_xaxes(title_text="Wait Time (min)", showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)")
+    fig.update_yaxes(title_text="Count", showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)")
+    st.plotly_chart(fig, width="stretch")
 
     # Hourly wait time trends
     st.subheader("📊 Hourly Wait Trends")
@@ -186,23 +186,23 @@ def page_queue_analytics():
     fig.add_trace(go.Scatter(
         x=hourly_stats["arrival_hour"], y=hourly_stats["checkin_mean"],
         mode="lines+markers", name="Check-in (avg)",
-        line=dict(color="#3b82f6", width=2),
+        line=dict(color="#1d7ddc", width=2),
     ))
     fig.add_trace(go.Scatter(
         x=hourly_stats["arrival_hour"], y=hourly_stats["security_mean"],
         mode="lines+markers", name="Security (avg)",
-        line=dict(color="#ef4444", width=2),
+        line=dict(color="#f38b00", width=2),
     ))
     fig.add_trace(go.Scatter(
         x=hourly_stats["arrival_hour"], y=hourly_stats["security_p95"],
         mode="lines", name="Security (P95)",
-        line=dict(color="#ef4444", width=1, dash="dash"),
+        line=dict(color="#f38b00", width=1, dash="dash"),
     ))
 
     # Highlight peak hours
-    fig.add_vrect(x0=6.5, x1=9, fillcolor="#fef3c7", opacity=0.3,
+    fig.add_vrect(x0=6.5, x1=9, fillcolor="#ffd8a8", opacity=0.3,
                   annotation_text="Morning Peak", annotation_position="top left")
-    fig.add_vrect(x0=16.5, x1=19, fillcolor="#fef3c7", opacity=0.3,
+    fig.add_vrect(x0=16.5, x1=19, fillcolor="#ffd8a8", opacity=0.3,
                   annotation_text="Evening Peak", annotation_position="top left")
 
     fig.update_layout(
@@ -210,14 +210,14 @@ def page_queue_analytics():
         xaxis_title="Hour", yaxis_title="Wait Time (min)",
         height=400,
         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
-        title_font=dict(size=20, color="#ffffff"),
-        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
-        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        font=dict(family="Manrope, sans-serif", color="#1f365c"),
+        title_font=dict(size=20, color="#102a43"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
         margin=dict(l=20, r=20, t=50, b=20),
         legend=dict(bgcolor="rgba(0,0,0,0)")
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # Stats summary
     st.subheader("📋 Summary Statistics")
@@ -249,7 +249,7 @@ def page_queue_analytics():
         "Median (min)": "{:.1f}",
         "P95 (min)": "{:.1f}",
         "Max (min)": "{:.1f}",
-    }), hide_index=True, use_container_width=True)
+    }), hide_index=True, width="stretch")
 
 
 def page_optimization_insights():
@@ -280,12 +280,12 @@ def page_optimization_insights():
     border: 1px solid rgba(16, 185, 129, 0.3); border-radius:1rem; backdrop-filter: blur(8px);
     margin-bottom:2rem; box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.15);">
         <h1 style="font-size:4rem; font-weight: 800; margin:0; 
-        background: -webkit-linear-gradient(45deg, #34d399, #10b981);
+        background: -webkit-linear-gradient(45deg, #1d7ddc, #f38b00);
         -webkit-background-clip: text; -webkit-text-fill-color: transparent;">↓ {abs(reduction):.0f}%</h1>
-        <p style="font-size:1.3rem; margin:0.5rem 0 0 0; color:#e2e8f0; font-weight: 500;">
+        <p style="font-size:1.3rem; margin:0.5rem 0 0 0; color:#1f365c; font-weight: 500;">
             Peak Security Wait Time Reduction
         </p>
-        <p style="font-size:1rem; color:#94a3b8; margin-top:0.5rem;">
+        <p style="font-size:1rem; color:#486581; margin-top:0.5rem;">
             By reallocating {config.COUNTERS_TO_REALLOCATE} check-in counters to security during 07:00–09:00
         </p>
     </div>
@@ -323,37 +323,37 @@ def page_optimization_insights():
     fig.add_trace(go.Bar(
         x=[f"{h:02d}:00" for h in all_hours],
         y=[hourly_b.get(h, 0) for h in all_hours],
-        name="Baseline", marker_color="#ef4444", opacity=0.8,
+        name="Baseline", marker_color="#f38b00", opacity=0.8,
     ))
     fig.add_trace(go.Bar(
         x=[f"{h:02d}:00" for h in all_hours],
         y=[hourly_o.get(h, 0) for h in all_hours],
-        name="Optimized", marker_color="#10b981", opacity=0.8,
+        name="Optimized", marker_color="#1d7ddc", opacity=0.8,
     ))
     fig.update_layout(
         barmode="group", title="<b>Security Wait by Hour</b>",
         xaxis_title="Hour", yaxis_title="Avg Wait (min)",
         height=400,
         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
-        title_font=dict(size=20, color="#ffffff"),
-        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
-        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        font=dict(family="Manrope, sans-serif", color="#1f365c"),
+        title_font=dict(size=20, color="#102a43"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
         margin=dict(l=20, r=20, t=50, b=20),
         legend=dict(bgcolor="rgba(0,0,0,0)")
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # Wait distribution overlay
     st.subheader("📊 Wait Distribution: Before vs After")
     fig = go.Figure()
     fig.add_trace(go.Histogram(
         x=peak_b["security_wait"], nbinsx=40, name="Baseline",
-        marker_color="#ef4444", opacity=0.6,
+        marker_color="#f38b00", opacity=0.6,
     ))
     fig.add_trace(go.Histogram(
         x=peak_o["security_wait"], nbinsx=40, name="Optimized",
-        marker_color="#10b981", opacity=0.6,
+        marker_color="#1d7ddc", opacity=0.6,
     ))
     fig.update_layout(
         barmode="overlay",
@@ -361,14 +361,14 @@ def page_optimization_insights():
         xaxis_title="Wait Time (min)", yaxis_title="Count",
         height=350,
         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
-        title_font=dict(size=20, color="#ffffff"),
-        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
-        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+        font=dict(family="Manrope, sans-serif", color="#1f365c"),
+        title_font=dict(size=20, color="#102a43"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
         margin=dict(l=20, r=20, t=50, b=20),
         legend=dict(bgcolor="rgba(0,0,0,0)")
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # Show saved plots
     for plot_name, plot_file in [
@@ -378,7 +378,7 @@ def page_optimization_insights():
         path = os.path.join(config.PASSENGER_OUTPUT, plot_file)
         if os.path.exists(path):
             with st.expander(f"📈 {plot_name}"):
-                st.image(path, use_container_width=True)
+                st.image(path, width="stretch")
 
     # The Insight
     st.subheader("💡 The Insight")
@@ -445,7 +445,7 @@ def page_flight_status():
             "on_time_pct": "{:.1f}%",
         }).background_gradient(subset=["on_time_pct"], cmap="RdYlGn"),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
         height=400,
     )
 
@@ -466,11 +466,14 @@ def page_flight_status():
         fig.update_layout(
             height=400,
             plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-            font=dict(family="Outfit, sans-serif", color="#e2e8f0"),
-            title_font=dict(size=20, color="#ffffff"),
-            xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
-            yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False),
+            font=dict(family="Manrope, sans-serif", color="#1f365c"),
+            title_font=dict(size=20, color="#102a43"),
+            xaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
+            yaxis=dict(showgrid=True, gridcolor="rgba(16, 42, 67, 0.14)", zeroline=False),
             margin=dict(l=20, r=20, t=50, b=20),
             legend=dict(bgcolor="rgba(0,0,0,0)")
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
+
+
+
