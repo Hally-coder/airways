@@ -15,10 +15,10 @@ pip install -r requirements.txt
 python run_pipeline.py
 
 # Launch dashboard
-streamlit run dashboard/app.py
+python -m streamlit run dashboard/app.py
 ```
 
-## Project Structure
+## Project Structure                
 
 ```
 airways/
