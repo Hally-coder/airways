@@ -468,7 +468,7 @@ python -m streamlit run dashboard/app.py
         """
 <div class="maker-signature">
     <span class="maker-logo">DB</span>
-    <span>Made by DEVANSH BHARGAVA</span>
+    <span>Developed by Devansh Bhargava</span>
 </div>
 """,
         unsafe_allow_html=True,
@@ -508,7 +508,7 @@ st.markdown(
     """
 <div class="maker-signature" style="margin-top: 1.1rem;">
     <span class="maker-logo">DB</span>
-    <span>Made by DEVANSH BHARGAVA</span>
+    <span>Developed by Devansh Bhargava</span>
 </div>
 """,
     unsafe_allow_html=True,
