@@ -36,7 +36,7 @@ def run_anomaly_detection(train_df: pd.DataFrame = None, val_df: pd.DataFrame = 
     feature_cols = get_feature_columns(full_df)
 
     print("=" * 60)
-    print("  Isolation Forest — Anomaly Detection")
+    print("  Isolation Forest - Anomaly Detection")
     print("=" * 60)
 
     # ── Fit Isolation Forest ──────────────────────────────────
@@ -72,7 +72,7 @@ def run_anomaly_detection(train_df: pd.DataFrame = None, val_df: pd.DataFrame = 
         )
         print("\n  Anomaly rate by RUL bucket:")
         for bucket, rate in anomaly_rates.items():
-            bar = "█" * int(rate)
+            bar = "#" * int(rate)
             print(f"    RUL {bucket:>8s}: {rate:5.1f}% {bar}")
 
     # ── Generate Plots ────────────────────────────────────────
@@ -83,7 +83,7 @@ def run_anomaly_detection(train_df: pd.DataFrame = None, val_df: pd.DataFrame = 
     # ── Save annotated data ───────────────────────────────────
     output_path = os.path.join(config.MAINTENANCE_OUTPUT, "anomaly_results.csv")
     full_df.to_csv(output_path, index=False)
-    print(f"\n[SAVED] Anomaly results → {output_path}")
+    print(f"\n[SAVED] Anomaly results -> {output_path}")
 
     return full_df, iso_forest
 
@@ -111,7 +111,7 @@ def _plot_anomaly_scatter(df: pd.DataFrame):
     path = os.path.join(config.MAINTENANCE_OUTPUT, "anomaly_scatter.png")
     fig.savefig(path, dpi=150)
     plt.close(fig)
-    print(f"  ✓ Plot → {path}")
+    print(f"  [OK] Plot -> {path}")
 
 
 def _plot_anomaly_score_distribution(df: pd.DataFrame):
@@ -132,7 +132,7 @@ def _plot_anomaly_score_distribution(df: pd.DataFrame):
     path = os.path.join(config.MAINTENANCE_OUTPUT, "anomaly_distribution.png")
     fig.savefig(path, dpi=150)
     plt.close(fig)
-    print(f"  ✓ Plot → {path}")
+    print(f"  [OK] Plot -> {path}")
 
 
 def _plot_engine_timeline(df: pd.DataFrame, n_engines: int = 6):
@@ -159,7 +159,7 @@ def _plot_engine_timeline(df: pd.DataFrame, n_engines: int = 6):
     path = os.path.join(config.MAINTENANCE_OUTPUT, "anomaly_timeline.png")
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
-    print(f"  ✓ Plot → {path}")
+    print(f"  [OK] Plot -> {path}")
 
 
 if __name__ == "__main__":

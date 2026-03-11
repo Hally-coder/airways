@@ -51,7 +51,7 @@ def train_xgboost(train_df: pd.DataFrame = None, val_df: pd.DataFrame = None):
     y_val = val_df["RUL"].values
 
     print("=" * 60)
-    print("  XGBoost — RUL Prediction")
+    print("  XGBoost - RUL Prediction")
     print("=" * 60)
     print(f"  Train: {X_train.shape}, Val: {X_val.shape}")
     print(f"  Features: {len(feature_cols)}")
@@ -81,13 +81,13 @@ def train_xgboost(train_df: pd.DataFrame = None, val_df: pd.DataFrame = None):
     print(f"\n  Results:")
     print(f"    Train RMSE: {metrics['train_rmse']:.2f}  |  Val RMSE: {metrics['val_rmse']:.2f}")
     print(f"    Train MAE:  {metrics['train_mae']:.2f}  |  Val MAE:  {metrics['val_mae']:.2f}")
-    print(f"    Train R²:   {metrics['train_r2']:.4f}  |  Val R²:   {metrics['val_r2']:.4f}")
+    print(f"    Train R2:   {metrics['train_r2']:.4f}  |  Val R2:   {metrics['val_r2']:.4f}")
     print(f"    Asymmetric Score: {metrics['val_asym_score']:.0f}")
 
     # ── Save Model & Results ──────────────────────────────────
     model_path = os.path.join(config.MODEL_DIR, "xgboost_rul.json")
     model.save_model(model_path)
-    print(f"\n  ✓ Model → {model_path}")
+    print(f"\n  [OK] Model -> {model_path}")
 
     metrics_path = os.path.join(config.MAINTENANCE_OUTPUT, "xgboost_metrics.json")
     with open(metrics_path, "w", encoding="utf-8") as f:
@@ -129,7 +129,7 @@ def _plot_predictions(y_true, y_pred):
     path = os.path.join(config.MAINTENANCE_OUTPUT, "xgboost_pred_vs_actual.png")
     fig.savefig(path, dpi=150)
     plt.close(fig)
-    print(f"  ✓ Plot → {path}")
+    print(f"  [OK] Plot -> {path}")
 
 
 def _plot_error_distribution(y_true, y_pred):
@@ -152,7 +152,7 @@ def _plot_error_distribution(y_true, y_pred):
     path = os.path.join(config.MAINTENANCE_OUTPUT, "xgboost_error_dist.png")
     fig.savefig(path, dpi=150)
     plt.close(fig)
-    print(f"  ✓ Plot → {path}")
+    print(f"  [OK] Plot -> {path}")
 
 
 def _plot_feature_importance(model, feature_cols, top_n=15):
@@ -172,7 +172,7 @@ def _plot_feature_importance(model, feature_cols, top_n=15):
     path = os.path.join(config.MAINTENANCE_OUTPUT, "xgboost_feature_importance.png")
     fig.savefig(path, dpi=150)
     plt.close(fig)
-    print(f"  ✓ Plot → {path}")
+    print(f"  [OK] Plot -> {path}")
 
 
 if __name__ == "__main__":

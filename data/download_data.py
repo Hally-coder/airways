@@ -135,9 +135,9 @@ def generate_synthetic_cmapss(output_dir: str, seed: int = 42):
     test_df.to_csv(test_path, sep=" ", index=False, header=False)
     rul_df.to_csv(rul_path, sep=" ", index=False, header=False)
 
-    print(f"  ✓ Train: {len(train_df)} rows, {train_df['unit_id'].nunique()} engines → {train_path}")
-    print(f"  ✓ Test:  {len(test_df)} rows, {test_df['unit_id'].nunique()} engines → {test_path}")
-    print(f"  ✓ RUL:   {len(rul_df)} entries → {rul_path}")
+    print(f"  [OK] Train: {len(train_df)} rows, {train_df['unit_id'].nunique()} engines -> {train_path}")
+    print(f"  [OK] Test:  {len(test_df)} rows, {test_df['unit_id'].nunique()} engines -> {test_path}")
+    print(f"  [OK] RUL:   {len(rul_df)} entries -> {rul_path}")
 
     return train_path, test_path, rul_path
 
@@ -159,7 +159,7 @@ def download_cmapss(output_dir: str):
         with zipfile.ZipFile(zip_path, 'r') as z:
             z.extractall(output_dir)
         os.remove(zip_path)
-        print(f"  ✓ Downloaded and extracted to {output_dir}")
+        print(f"  [OK] Downloaded and extracted to {output_dir}")
     except Exception as e:
         print(f"[WARN] Download failed ({e}). Generating synthetic data...")
         generate_synthetic_cmapss(output_dir)

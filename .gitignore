@@ -14,3 +14,7 @@ outputs/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local runtime logs
+streamlit_*.err.log
+streamlit_*.out.log
