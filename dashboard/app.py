@@ -72,6 +72,100 @@ st.markdown(
         }
     }
 
+    @keyframes float-hero {
+        0% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-4px);
+        }
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    @keyframes plane-takeoff {
+        0% {
+            left: 6%;
+            bottom: 21%;
+            transform: rotate(-6deg) scale(0.92);
+            opacity: 0;
+        }
+        8% {
+            opacity: 1;
+        }
+        65% {
+            left: 62%;
+            bottom: 54%;
+            transform: rotate(-17deg) scale(1.08);
+            opacity: 1;
+        }
+        100% {
+            left: 92%;
+            bottom: 84%;
+            transform: rotate(-24deg) scale(1.2);
+            opacity: 0;
+        }
+    }
+
+    @keyframes takeoff-trail {
+        0% {
+            width: 10%;
+            opacity: 0;
+        }
+        34% {
+            width: 33%;
+            opacity: 0.62;
+        }
+        80% {
+            width: 64%;
+            opacity: 0.24;
+        }
+        100% {
+            width: 72%;
+            opacity: 0;
+        }
+    }
+
+    @keyframes plane-takeoff-far {
+        0% {
+            left: 14%;
+            bottom: 14%;
+            transform: rotate(-7deg) scale(0.72);
+            opacity: 0;
+        }
+        12% {
+            opacity: 0.68;
+        }
+        68% {
+            left: 72%;
+            bottom: 44%;
+            transform: rotate(-18deg) scale(0.84);
+            opacity: 0.48;
+        }
+        100% {
+            left: 96%;
+            bottom: 67%;
+            transform: rotate(-23deg) scale(0.94);
+            opacity: 0;
+        }
+    }
+
+    @keyframes takeoff-trail-far {
+        0% {
+            width: 8%;
+            opacity: 0;
+        }
+        35% {
+            width: 24%;
+            opacity: 0.34;
+        }
+        100% {
+            width: 52%;
+            opacity: 0;
+        }
+    }
+
     h1, h2, h3 {
         color: var(--text-main) !important;
         font-family: 'Sora', sans-serif !important;
@@ -113,6 +207,73 @@ st.markdown(
         margin-bottom: 1.1rem;
         position: relative;
         overflow: hidden;
+        animation: float-hero 8.5s ease-in-out infinite;
+    }
+
+    .hero-shell > * {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-flight-layer {
+        position: absolute !important;
+        inset: 0;
+        z-index: 1 !important;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .takeoff-runway {
+        position: absolute;
+        left: 3%;
+        bottom: 17%;
+        width: 34%;
+        height: 2px;
+        border-radius: 999px;
+        transform: rotate(-8deg);
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0));
+    }
+
+    .takeoff-trail {
+        position: absolute;
+        left: 6%;
+        bottom: 22%;
+        height: 2.6px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(244, 248, 255, 0.78), rgba(244, 248, 255, 0));
+        animation: takeoff-trail 8.8s ease-in-out infinite;
+    }
+
+    .takeoff-plane {
+        position: absolute;
+        left: 6%;
+        bottom: 21%;
+        font-size: 1.58rem;
+        color: rgba(245, 250, 255, 0.92);
+        text-shadow: 0 5px 14px rgba(2, 10, 20, 0.48);
+        animation: plane-takeoff 8.8s cubic-bezier(0.2, 0.6, 0.15, 1) infinite;
+    }
+
+    .takeoff-trail-far {
+        position: absolute;
+        left: 14%;
+        bottom: 14%;
+        height: 1.6px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(230, 241, 255, 0.52), rgba(230, 241, 255, 0));
+        animation: takeoff-trail-far 11.6s ease-in-out infinite;
+        animation-delay: 1.1s;
+    }
+
+    .takeoff-plane-far {
+        position: absolute;
+        left: 14%;
+        bottom: 14%;
+        font-size: 1rem;
+        color: rgba(233, 244, 255, 0.72);
+        text-shadow: 0 4px 10px rgba(2, 10, 20, 0.36);
+        animation: plane-takeoff-far 11.6s cubic-bezier(0.2, 0.6, 0.15, 1) infinite;
+        animation-delay: 1.1s;
     }
 
     .hero-shell::after {
@@ -308,6 +469,21 @@ st.markdown(
         font-weight: 700 !important;
     }
 
+    /* Keep hover tooltips readable */
+    .js-plotly-plot .hoverlayer .hovertext text,
+    .js-plotly-plot .hoverlayer .hovertext tspan {
+        fill: #111111 !important;
+    }
+
+    .js-plotly-plot .hoverlayer .hovertext .bg,
+    .js-plotly-plot .hoverlayer .hovertext rect,
+    .js-plotly-plot .hoverlayer .hovertext path {
+        fill: #ffffff !important;
+        fill-opacity: 0.98 !important;
+        stroke: #111111 !important;
+        stroke-opacity: 0.22 !important;
+    }
+
     [data-testid="stDataFrame"] {
         background: var(--surface);
         border-radius: 14px;
@@ -356,6 +532,14 @@ st.markdown(
         [data-testid="stMetric"] {
             padding: 0.62rem 0.65rem;
         }
+
+        .hero-shell {
+            animation: none !important;
+        }
+
+        .hero-flight-layer {
+            display: none !important;
+        }
     }
 </style>
 """,
@@ -368,6 +552,13 @@ def _render_page_banner(system_name: str, page_name: str) -> None:
     st.markdown(
         f"""
 <section class="hero-shell">
+    <div class="hero-flight-layer" aria-hidden="true">
+        <span class="takeoff-runway"></span>
+        <span class="takeoff-trail"></span>
+        <span class="takeoff-trail-far"></span>
+        <span class="takeoff-plane">&#9992;</span>
+        <span class="takeoff-plane-far">&#9992;</span>
+    </div>
     <p class="hero-kicker">Aviation Operations Intelligence</p>
     <h1 class="hero-title">Airways Command Center</h1>
     <p class="hero-subtitle">
